@@ -23,19 +23,39 @@ export function Make10Game() {
 
   const generateStars = (count: number) => {
     const newStars: Star[] = [];
+    
+    // Simple collision detection based on percentage distance
+    const isValidPosition = (x: number, y: number, currentStars: Star[]) => {
+      for (const star of currentStars) {
+        const dx = star.x - x;
+        const dy = (star.y - y) * 1.5; // Aspect ratio adjustment (screens are taller than wide)
+        const distance = Math.sqrt(dx * dx + dy * dy);
+        if (distance < 18) return false; // Minimum distance threshold to prevent overlap
+      }
+      return true;
+    };
+
     for (let i = 0; i < count; i++) {
+      let x = 0, y = 0, attempts = 0;
+      do {
+        x = Math.floor(Math.random() * 76) + 12; // 12% to 88%
+        y = Math.floor(Math.random() * 70) + 15; // 15% to 85%
+        attempts++;
+      } while (!isValidPosition(x, y, [...stars, ...newStars]) && attempts < 50);
+
       newStars.push({
         id: Math.random().toString(36).substring(7),
         value: Math.floor(Math.random() * 9) + 1,
-        // Random positions (percentage based, padded to stay in bounds)
-        x: Math.floor(Math.random() * 80) + 10,
-        y: Math.floor(Math.random() * 70) + 15,
+        x,
+        y,
       });
     }
-    // Ensure at least one pair of 10 exists
+    
+    // Ensure at least one pair of 10 exists, picking a random combination
     if (newStars.length >= 2) {
-      newStars[0].value = 3;
-      newStars[1].value = 7;
+      const val1 = Math.floor(Math.random() * 9) + 1;
+      newStars[0].value = val1;
+      newStars[1].value = 10 - val1;
     }
     setStars(prev => [...prev, ...newStars]);
   };
