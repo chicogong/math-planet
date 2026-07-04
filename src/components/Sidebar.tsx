@@ -25,8 +25,8 @@ export function Sidebar() {
       <nav className="flex-1 w-full px-3 md:px-5 py-8 space-y-3">
         <NavButton href="/games/make-10" currentPath={pathname} icon="🔴" label="数感星域" desc="Number Sense" />
         <NavButton href="/games/meteor-math" currentPath={pathname} icon="🔵" label="运算星域" desc="Operations" />
-        <NavButton href="#" currentPath={pathname} comingSoon icon="🟡" label="空间星域" desc="Geometry" />
-        <NavButton href="#" currentPath={pathname} comingSoon icon="🟣" label="逻辑星域" desc="Logic & Patterns" />
+        <NavButton href="/games/shape-puzzle" currentPath={pathname} icon="🟡" label="空间星域" desc="Geometry" />
+        <NavButton href="/games/logic-pattern" currentPath={pathname} icon="🟣" label="逻辑星域" desc="Logic & Patterns" />
         <NavButton href="#" currentPath={pathname} comingSoon icon="🟢" label="生活星域" desc="Real-world Math" />
       </nav>
 
