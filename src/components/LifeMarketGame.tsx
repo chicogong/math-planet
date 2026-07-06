@@ -119,7 +119,7 @@ export function LifeMarketGame() {
           <p className="mt-4 text-lg font-semibold leading-8 text-slate-600">
             你完成了 3 份购物任务，练习了清单核对、预算控制和剩余金额计算。
           </p>
-          <div className="mx-auto mt-8 grid max-w-md grid-cols-2 gap-3">
+          <div className="mx-auto mt-8 grid max-w-2xl gap-3 sm:grid-cols-3">
             <InfoCard icon={<CheckCircle2 className="h-5 w-5" />} label="任务" value={`${missions.length}/3`} />
             <InfoCard icon={<Coins className="h-5 w-5" />} label="本轮积分" value={String(score)} />
             <InfoCard icon={<Wallet className="h-5 w-5" />} label="历史最高" value={String(bestScore)} />
