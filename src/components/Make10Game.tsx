@@ -10,18 +10,21 @@ type Star = {
   y: number;
 };
 
+const backgroundStars = Array.from({ length: 30 }, (_, i) => ({
+  id: i,
+  left: Math.random() * 100,
+  top: Math.random() * 100,
+  delay: Math.random() * 3,
+  size: Math.random() > 0.8 ? 'w-1.5 h-1.5' : 'w-1 h-1',
+}));
+
 export function Make10Game() {
   const [stars, setStars] = useState<Star[]>([]);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [score, setScore] = useState(0);
   const [combo, setCombo] = useState(0);
 
-  // Generate initial stars
-  useEffect(() => {
-    generateStars(12);
-  }, []);
-
-  const generateStars = (count: number) => {
+  const createStars = (count: number, existingStars: Star[]) => {
     const newStars: Star[] = [];
     
     // Simple collision detection based on percentage distance
@@ -41,7 +44,7 @@ export function Make10Game() {
         x = Math.floor(Math.random() * 76) + 12; // 12% to 88%
         y = Math.floor(Math.random() * 70) + 15; // 15% to 85%
         attempts++;
-      } while (!isValidPosition(x, y, [...stars, ...newStars]) && attempts < 50);
+      } while (!isValidPosition(x, y, [...existingStars, ...newStars]) && attempts < 50);
 
       newStars.push({
         id: Math.random().toString(36).substring(7),
@@ -57,13 +60,18 @@ export function Make10Game() {
       newStars[0].value = val1;
       newStars[1].value = 10 - val1;
     }
-    setStars(prev => [...prev, ...newStars]);
+    return newStars;
   };
+
+  // Generate initial stars
+  useEffect(() => {
+    setStars(prev => [...prev, ...createStars(12, prev)]);
+  }, []);
 
   // Replenish stars if running low
   useEffect(() => {
     if (stars.length > 0 && stars.length < 8) {
-      generateStars(6);
+      setStars(prev => [...prev, ...createStars(6, prev)]);
     }
   }, [stars.length]);
 
@@ -202,16 +210,12 @@ export function Make10Game() {
       
       {/* Starry Background Effect */}
       <div className="absolute inset-0 pointer-events-none z-0 opacity-40">
-        {[...Array(30)].map((_, i) => {
-           const randLeft = Math.random() * 100;
-           const randTop = Math.random() * 100;
-           const randDelay = Math.random() * 3;
-           const size = Math.random() > 0.8 ? 'w-1.5 h-1.5' : 'w-1 h-1';
+        {backgroundStars.map((star) => {
            return (
-            <div key={i} className={"absolute bg-white rounded-full animate-pulse " + size} style={{
-              left: randLeft + "%",
-              top: randTop + "%",
-              animationDelay: randDelay + "s"
+            <div key={star.id} className={"absolute bg-white rounded-full animate-pulse " + star.size} style={{
+              left: star.left + "%",
+              top: star.top + "%",
+              animationDelay: star.delay + "s"
             }}></div>
            )
         })}
