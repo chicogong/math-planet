@@ -96,23 +96,23 @@ export function ShapePuzzleGame() {
   };
 
   return (
-    <div className="flex flex-col h-full bg-[#07071a] overflow-hidden text-white rounded-3xl border border-indigo-900/50 shadow-2xl relative">
+    <div className="flex flex-col h-full bg-white/82 overflow-hidden text-slate-950 rounded-3xl border border-amber-200 shadow-[0_24px_80px_rgba(245,158,11,0.14)] backdrop-blur-xl relative">
       {/* Header */}
-      <div className="flex items-center justify-between p-6 bg-indigo-950/40 border-b border-indigo-900/50">
+      <div className="flex items-center justify-between p-6 bg-white/70 border-b border-amber-200">
         <div>
           <h2 className="text-2xl font-black tracking-tight flex items-center gap-2">
-            <span className="text-indigo-400">🟡</span> 空间星域：{level.name}
+            <span>🟡</span> 空间星域：{level.name}
           </h2>
-          <p className="text-indigo-300 text-sm mt-1">{level.description}</p>
+          <p className="text-slate-600 text-sm mt-1 font-semibold">{level.description}</p>
         </div>
         <div className="flex items-center gap-4">
-          <div className="flex items-center gap-2 bg-yellow-500/10 px-4 py-2 rounded-2xl border border-yellow-500/20">
+          <div className="flex items-center gap-2 bg-yellow-50 px-4 py-2 rounded-2xl border border-yellow-200">
             <Trophy className="w-5 h-5 text-yellow-400" />
             <span className="font-mono text-xl font-bold text-yellow-400">{score}</span>
           </div>
           <button 
             onClick={resetLevel}
-            className="p-3 bg-white/5 hover:bg-white/10 rounded-2xl transition-colors text-indigo-300"
+            className="p-3 bg-amber-50 hover:bg-amber-100 rounded-2xl transition-colors text-amber-700 border border-amber-200"
           >
             <RotateCcw className="w-5 h-5" />
           </button>
@@ -123,9 +123,9 @@ export function ShapePuzzleGame() {
       <div className="flex-1 flex flex-col md:flex-row relative">
         
         {/* Left: Silhouette Target Area */}
-        <div className="flex-1 flex items-center justify-center p-8 border-b md:border-b-0 md:border-r border-indigo-900/50 relative overflow-hidden">
+        <div className="flex-1 flex items-center justify-center p-8 border-b md:border-b-0 md:border-r border-amber-200 relative overflow-hidden">
           {/* Background grid effect */}
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#4f46e51a_1px,transparent_1px),linear-gradient(to_bottom,#4f46e51a_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_70%,transparent_100%)]"></div>
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(245,158,11,0.14)_1px,transparent_1px),linear-gradient(to_bottom,rgba(245,158,11,0.14)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_70%,transparent_100%)]"></div>
           
           <div className="relative z-10 flex flex-col items-center justify-center gap-4">
             <AnimatePresence mode="popLayout">
@@ -141,8 +141,8 @@ export function ShapePuzzleGame() {
                     className={`
                       relative flex items-center justify-center cursor-pointer transition-all duration-300
                       ${getShapeClasses(slot.shape)}
-                      ${isFilled ? `${slot.bg} ${slot.border} border-2 opacity-100` : 'border-2 border-dashed border-indigo-500/40 bg-indigo-900/20 opacity-70'}
-                      ${!isFilled && isSelectedAndMatching ? 'animate-pulse ring-4 ring-indigo-500/50 ring-offset-4 ring-offset-[#07071a]' : ''}
+                      ${isFilled ? `${slot.bg} ${slot.border} border-2 opacity-100` : 'border-2 border-dashed border-amber-300 bg-white/70 opacity-80'}
+                      ${!isFilled && isSelectedAndMatching ? 'animate-pulse ring-4 ring-amber-300/60 ring-offset-4 ring-offset-white' : ''}
                       ${!isFilled && selectedInventoryShape && !isSelectedAndMatching ? 'opacity-30' : ''}
                     `}
                     onClick={() => handleSlotClick(slot.id, slot.shape)}
@@ -150,7 +150,7 @@ export function ShapePuzzleGame() {
                     whileTap={{ scale: 0.95 }}
                   >
                     {!isFilled && (
-                      <span className="text-indigo-400/50 font-bold tracking-widest">{slot.label}</span>
+                      <span className="text-amber-700/55 font-bold tracking-widest">{slot.label}</span>
                     )}
                     {isFilled && (
                       <motion.div 
@@ -169,8 +169,8 @@ export function ShapePuzzleGame() {
         </div>
 
         {/* Right: Inventory / Toolbox Area */}
-        <div className="w-full md:w-1/3 min-w-[300px] bg-indigo-950/20 p-8 flex flex-col items-center justify-center">
-          <h3 className="text-indigo-300 font-bold tracking-widest uppercase mb-8 text-center text-sm">
+        <div className="w-full md:w-1/3 min-w-[300px] bg-amber-50/78 p-8 flex flex-col items-center justify-center">
+          <h3 className="text-amber-700 font-bold tracking-widest uppercase mb-8 text-center text-sm">
             工具箱 (选择形状)
           </h3>
           
@@ -186,7 +186,7 @@ export function ShapePuzzleGame() {
                   className={`
                     flex items-center justify-center shadow-lg transition-all duration-300
                     ${getShapeClasses(shape)}
-                    ${isSelected ? 'bg-indigo-500 border-2 border-white ring-4 ring-indigo-500/50 ring-offset-4 ring-offset-[#07071a] z-10' : 'bg-indigo-800/80 border border-indigo-500/50 hover:bg-indigo-700'}
+                    ${isSelected ? 'bg-amber-300 border-2 border-white ring-4 ring-amber-300/60 ring-offset-4 ring-offset-white z-10' : 'bg-white border border-amber-200 hover:bg-amber-100'}
                   `}
                 >
                   {/* Empty inside, just showing the shape */}
@@ -195,7 +195,7 @@ export function ShapePuzzleGame() {
             })}
           </div>
           
-          <div className="mt-12 text-center text-indigo-400/60 text-sm max-w-[200px]">
+          <div className="mt-12 text-center text-slate-500 text-sm max-w-[200px] font-semibold">
             {selectedInventoryShape ? "现在点击左侧对应的虚线框，把它放进去！" : "点击上方的一个形状来选中它。"}
           </div>
         </div>
@@ -208,15 +208,15 @@ export function ShapePuzzleGame() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="absolute inset-0 z-50 flex items-center justify-center bg-[#07071a]/80 backdrop-blur-sm"
+            className="absolute inset-0 z-50 flex items-center justify-center bg-white/82 backdrop-blur-sm"
           >
             <motion.div 
               initial={{ scale: 0.5, y: 50 }}
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.5, opacity: 0 }}
-              className="bg-gradient-to-b from-indigo-600 to-indigo-900 p-1 rounded-3xl shadow-2xl max-w-sm w-full mx-4"
+              className="bg-gradient-to-b from-yellow-300 to-orange-400 p-1 rounded-3xl shadow-2xl max-w-sm w-full mx-4"
             >
-              <div className="bg-[#07071a] rounded-[1.3rem] p-8 text-center relative overflow-hidden">
+              <div className="bg-white rounded-[1.3rem] p-8 text-center relative overflow-hidden">
                 <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-yellow-500/20 to-transparent pointer-events-none"></div>
                 <motion.div
                   animate={{ rotate: [0, -10, 10, -10, 10, 0] }}
@@ -224,8 +224,8 @@ export function ShapePuzzleGame() {
                 >
                   <Trophy className="w-24 h-24 text-yellow-400 mx-auto mb-6 drop-shadow-[0_0_15px_rgba(250,204,21,0.5)]" />
                 </motion.div>
-                <h2 className="text-3xl font-black text-white mb-2">太棒啦！</h2>
-                <p className="text-indigo-200 mb-8">你成功拼出了 {level.name.split(' ')[0]}，空间想象力满分！</p>
+                <h2 className="text-3xl font-black text-slate-950 mb-2">太棒啦！</h2>
+                <p className="text-slate-600 mb-8 font-semibold">你成功拼出了 {level.name.split(' ')[0]}，空间想象力满分！</p>
                 <button
                   onClick={nextLevel}
                   className="w-full py-4 bg-gradient-to-r from-yellow-400 to-orange-500 text-orange-950 font-black rounded-2xl hover:from-yellow-300 hover:to-orange-400 transition-all flex items-center justify-center gap-2 shadow-lg shadow-orange-500/25 group"

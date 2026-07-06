@@ -164,24 +164,24 @@ export function Make10Game() {
   };
 
   return (
-    <div className="relative w-full h-full bg-[#0a0a2a]/60 backdrop-blur-md rounded-[2.5rem] overflow-hidden border border-indigo-500/20 shadow-2xl flex flex-col group">
+    <div className="relative w-full h-full bg-white/78 backdrop-blur-xl rounded-[2.5rem] overflow-hidden border border-indigo-200 shadow-[0_24px_80px_rgba(99,102,241,0.15)] flex flex-col group">
       
       {/* Background glow effects */}
-      <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none group-hover:bg-indigo-400/20 transition-all duration-1000"></div>
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-indigo-200/70 rounded-full blur-3xl pointer-events-none group-hover:bg-indigo-200 transition-all duration-1000"></div>
+      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-yellow-200/55 rounded-full blur-3xl pointer-events-none"></div>
 
       {/* HUD */}
       <div className="absolute top-0 left-0 w-full p-6 md:p-8 flex justify-between items-start md:items-center z-20 pointer-events-none">
         <div className="flex flex-col md:flex-row items-start md:items-center gap-4">
-          <div className="px-6 py-3 bg-[#0a0a2a]/80 rounded-2xl border border-indigo-500/30 backdrop-blur-xl flex items-center gap-3 shadow-[0_8px_30px_rgba(0,0,0,0.2)]">
+          <div className="px-6 py-3 bg-white/82 rounded-2xl border border-indigo-200 backdrop-blur-xl flex items-center gap-3 shadow-[0_8px_30px_rgba(99,102,241,0.12)]">
             <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-yellow-400 to-orange-500 flex items-center justify-center shadow-[0_0_15px_rgba(250,204,21,0.5)]">
               <span className="text-sm">⭐</span>
             </div>
-            <span className="text-white font-black text-2xl font-mono tracking-wider">{score}</span>
+            <span className="text-slate-950 font-black text-2xl font-mono tracking-wider">{score}</span>
           </div>
-          <div className="px-5 py-3 bg-[#0a0a2a]/80 rounded-2xl border border-indigo-500/30 backdrop-blur-xl flex items-center gap-3 shadow-[0_8px_30px_rgba(0,0,0,0.2)]">
+          <div className="px-5 py-3 bg-white/82 rounded-2xl border border-indigo-200 backdrop-blur-xl flex items-center gap-3 shadow-[0_8px_30px_rgba(99,102,241,0.12)]">
             <span className="text-lg">⏱️</span>
-            <span className="text-white font-black text-2xl font-mono tracking-wider">{timeLeft}</span>
+            <span className="text-slate-950 font-black text-2xl font-mono tracking-wider">{timeLeft}</span>
           </div>
           <AnimatePresence mode="popLayout">
             {combo > 1 && (
@@ -197,8 +197,8 @@ export function Make10Game() {
             )}
           </AnimatePresence>
         </div>
-        <div className="bg-indigo-900/30 px-5 py-2 rounded-full border border-indigo-500/20 backdrop-blur-md hidden md:block">
-          <span className="text-indigo-200/80 font-bold uppercase tracking-widest text-xs">
+        <div className="bg-white/70 px-5 py-2 rounded-full border border-indigo-200 backdrop-blur-md hidden md:block shadow-sm">
+          <span className="text-indigo-700 font-bold uppercase tracking-widest text-xs">
             60 秒挑战：找到和为 10 的两颗星星
           </span>
         </div>
@@ -250,7 +250,7 @@ export function Make10Game() {
                 className={"absolute w-[72px] h-[72px] md:w-[88px] md:h-[88px] rounded-full flex items-center justify-center font-black text-4xl cursor-pointer shadow-xl transition-colors duration-300 " + 
                   (isSelected 
                     ? "bg-gradient-to-br from-yellow-300 to-orange-500 text-white shadow-[0_0_40px_rgba(250,204,21,0.6)] border-[3px] border-white ring-4 ring-yellow-400/30" 
-                    : "bg-[#161642]/90 text-indigo-100 shadow-[inset_0_-6px_0_rgba(0,0,0,0.3),_0_10px_20px_rgba(0,0,0,0.4)] hover:bg-[#1f1f5e] border-2 border-indigo-400/30 hover:border-indigo-300 hover:-translate-y-1 backdrop-blur-sm"
+                    : "bg-white/90 text-indigo-700 shadow-[inset_0_-6px_0_rgba(99,102,241,0.12),_0_10px_20px_rgba(99,102,241,0.14)] hover:bg-indigo-50 border-2 border-indigo-200 hover:border-indigo-300 hover:-translate-y-1 backdrop-blur-sm"
                   )
                 }
               >
@@ -284,13 +284,13 @@ export function Make10Game() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="absolute inset-0 z-40 flex items-center justify-center bg-[#05051a]/82 p-6 backdrop-blur-xl"
+            className="absolute inset-0 z-40 flex items-center justify-center bg-white/82 p-6 backdrop-blur-xl"
           >
             <motion.div
               initial={{ y: 18, scale: 0.96 }}
               animate={{ y: 0, scale: 1 }}
               exit={{ y: -18, scale: 0.96 }}
-              className="w-full max-w-xl rounded-[2rem] border border-indigo-300/20 bg-white/10 p-6 text-center shadow-[0_30px_100px_rgba(0,0,0,0.36)] md:p-8"
+              className="w-full max-w-xl rounded-[2rem] border border-indigo-200 bg-white/88 p-6 text-center shadow-[0_30px_100px_rgba(99,102,241,0.18)] md:p-8"
             >
               <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-3xl bg-gradient-to-tr from-yellow-300 to-orange-500 text-3xl shadow-[0_0_40px_rgba(250,204,21,0.35)]">
                 ⭐
@@ -298,10 +298,10 @@ export function Make10Game() {
               <p className="mt-5 text-xs font-black uppercase tracking-[0.24em] text-indigo-200/70">
                 Make 10 · Number Sense
               </p>
-              <h3 className="mt-3 text-3xl font-black tracking-tight text-white md:text-4xl">
+              <h3 className="mt-3 text-3xl font-black tracking-tight text-slate-950 md:text-4xl">
                 {phase === 'ready' ? '60 秒凑十挑战' : '挑战完成'}
               </h3>
-              <p className="mt-3 text-sm font-medium leading-6 text-indigo-100/70 md:text-base">
+              <p className="mt-3 text-sm font-medium leading-6 text-slate-600 md:text-base">
                 {phase === 'ready'
                   ? '点击两颗数字星星，让它们相加等于 10。连续正确会获得 Combo 加成。'
                   : `本轮找到 ${pairsFound} 组凑十组合，得分 ${score}。`}
@@ -315,11 +315,11 @@ export function Make10Game() {
 
               <button
                 onClick={startGame}
-                className="mt-7 w-full rounded-2xl bg-white px-6 py-4 text-sm font-black uppercase tracking-widest text-slate-950 shadow-[0_18px_60px_rgba(255,255,255,0.16)] transition hover:-translate-y-0.5 hover:bg-yellow-100"
+                className="mt-7 w-full rounded-2xl bg-slate-950 px-6 py-4 text-sm font-black uppercase tracking-widest text-white shadow-[0_18px_60px_rgba(15,23,42,0.16)] transition hover:-translate-y-0.5 hover:bg-slate-800"
               >
                 {phase === 'ready' ? '开始挑战' : '再玩一次'}
               </button>
-              <p className="mt-4 text-xs font-medium leading-5 text-indigo-100/45">
+              <p className="mt-4 text-xs font-medium leading-5 text-slate-500">
                 家长提示：凑十练习能帮助孩子建立 10 的分解、合成和快速心算直觉。
               </p>
             </motion.div>
@@ -332,9 +332,9 @@ export function Make10Game() {
 
 function ResultStat({ value, label }: { value: string; label: string }) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-black/20 p-3">
-      <div className="text-2xl font-black text-white">{value}</div>
-      <div className="mt-1 text-[10px] font-black uppercase tracking-widest text-indigo-100/45">{label}</div>
+    <div className="rounded-2xl border border-indigo-200 bg-indigo-50 p-3">
+      <div className="text-2xl font-black text-slate-950">{value}</div>
+      <div className="mt-1 text-[10px] font-black uppercase tracking-widest text-indigo-600">{label}</div>
     </div>
   );
 }

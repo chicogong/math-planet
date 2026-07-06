@@ -1,5 +1,14 @@
 import React from "react";
+import type { Metadata } from "next";
 import { MeteorMathGame } from "@/components/MeteorMathGame";
+
+export const metadata: Metadata = {
+  title: "陨石算术 Meteor Math",
+  description: "用加减法击落陨石，把心算练习变成太空防御任务。",
+  alternates: {
+    canonical: "/games/meteor-math",
+  },
+};
 
 export default function MeteorMathPage() {
   return (

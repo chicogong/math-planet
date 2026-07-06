@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, Coins, ShoppingBasket, Wallet } from "lucide-react";
 
@@ -55,12 +55,22 @@ const missions: Mission[] = [
   },
 ];
 
+const bestScoreKey = "math-planet-life-market-best";
+
 export function LifeMarketGame() {
   const [missionIndex, setMissionIndex] = useState(0);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [score, setScore] = useState(0);
+  const [bestScore, setBestScore] = useState(0);
   const [completed, setCompleted] = useState(false);
   const mission = missions[missionIndex];
+
+  useEffect(() => {
+    const saved = window.localStorage.getItem(bestScoreKey);
+    if (saved) {
+      setBestScore(Number(saved) || 0);
+    }
+  }, []);
 
   const selectedProducts = mission.products.filter((product) => selectedIds.includes(product.id));
   const total = selectedProducts.reduce((sum, product) => sum + product.price, 0);
@@ -76,9 +86,14 @@ export function LifeMarketGame() {
   const nextMission = () => {
     if (!isComplete) return;
 
-    setScore((current) => current + 100 + remaining * 5);
+    const nextScore = score + 100 + remaining * 5;
+    setScore(nextScore);
     setSelectedIds([]);
     if (missionIndex === missions.length - 1) {
+      if (nextScore > bestScore) {
+        setBestScore(nextScore);
+        window.localStorage.setItem(bestScoreKey, String(nextScore));
+      }
       setCompleted(true);
       return;
     }
@@ -106,7 +121,8 @@ export function LifeMarketGame() {
           </p>
           <div className="mx-auto mt-8 grid max-w-md grid-cols-2 gap-3">
             <InfoCard icon={<CheckCircle2 className="h-5 w-5" />} label="任务" value={`${missions.length}/3`} />
-            <InfoCard icon={<Coins className="h-5 w-5" />} label="积分" value={String(score)} />
+            <InfoCard icon={<Coins className="h-5 w-5" />} label="本轮积分" value={String(score)} />
+            <InfoCard icon={<Wallet className="h-5 w-5" />} label="历史最高" value={String(bestScore)} />
           </div>
           <button
             onClick={restart}
@@ -134,7 +150,7 @@ export function LifeMarketGame() {
         <div className="grid grid-cols-3 gap-3 text-center">
           <InfoCard icon={<Wallet className="h-5 w-5" />} label="预算" value={`¥${mission.budget}`} />
           <InfoCard icon={<Coins className="h-5 w-5" />} label="已花" value={`¥${total}`} danger={isOverBudget} />
-          <InfoCard icon={<CheckCircle2 className="h-5 w-5" />} label="积分" value={String(score)} />
+          <InfoCard icon={<CheckCircle2 className="h-5 w-5" />} label="最高" value={String(bestScore)} />
         </div>
       </div>
 

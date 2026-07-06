@@ -1,5 +1,14 @@
 import React from "react";
+import type { Metadata } from "next";
 import { LifeMarketGame } from "@/components/LifeMarketGame";
+
+export const metadata: Metadata = {
+  title: "生活超市 Life Market",
+  description: "在购物清单、预算控制和剩余金额计算中练习真实生活里的数学决策。",
+  alternates: {
+    canonical: "/games/life-market",
+  },
+};
 
 export default function LifeMarketPage() {
   return (
