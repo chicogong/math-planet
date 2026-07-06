@@ -38,6 +38,15 @@ export default function Home() {
       color: "from-violet-500 to-purple-400",
       status: "已上线",
     },
+    {
+      href: "/games/life-market",
+      emoji: "🟢",
+      title: "生活超市",
+      eyebrow: "Real-world Math",
+      description: "在购物清单、预算和找零中练习真实生活里的数学决策。",
+      color: "from-emerald-500 to-lime-400",
+      status: "已上线",
+    },
   ];
 
   return (
@@ -70,7 +79,7 @@ export default function Home() {
 
           <div className="rounded-[2rem] border border-sky-200 bg-white/78 p-5 shadow-[0_24px_90px_rgba(14,165,233,0.14)] backdrop-blur-2xl md:p-7">
             <div className="grid gap-4 sm:grid-cols-3">
-              <Stat value="4" label="已上线游戏" />
+              <Stat value="5" label="已上线游戏" />
               <Stat value="5" label="数学星域" />
               <Stat value="0" label="广告与账号" />
             </div>

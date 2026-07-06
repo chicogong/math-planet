@@ -27,7 +27,7 @@ export function Sidebar() {
         <NavButton href="/games/meteor-math" currentPath={pathname} icon="🔵" label="运算星域" desc="Operations" />
         <NavButton href="/games/shape-puzzle" currentPath={pathname} icon="🟡" label="空间星域" desc="Geometry" />
         <NavButton href="/games/logic-pattern" currentPath={pathname} icon="🟣" label="逻辑星域" desc="Logic & Patterns" />
-        <NavButton href="#" currentPath={pathname} comingSoon icon="🟢" label="生活星域" desc="Real-world Math" />
+        <NavButton href="/games/life-market" currentPath={pathname} icon="🟢" label="生活星域" desc="Real-world Math" />
       </nav>
 
       <div className="p-6 hidden md:block w-full border-t border-sky-200 space-y-3">
