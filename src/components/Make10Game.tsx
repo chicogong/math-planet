@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 type Star = {
@@ -10,70 +10,62 @@ type Star = {
   y: number;
 };
 
-const backgroundStars = Array.from({ length: 30 }, (_, i) => ({
-  id: i,
-  left: Math.random() * 100,
-  top: Math.random() * 100,
-  delay: Math.random() * 3,
-  size: Math.random() > 0.8 ? 'w-1.5 h-1.5' : 'w-1 h-1',
-}));
+const backgroundStars = Array.from({ length: 30 }, (_, i) => {
+  const seed = i + 1;
+  return {
+    id: i,
+    left: (seed * 37) % 100,
+    top: (seed * 61) % 100,
+    delay: ((seed * 17) % 30) / 10,
+    size: seed % 5 === 0 ? 'w-1.5 h-1.5' : 'w-1 h-1',
+  };
+});
+
+function createStars(count: number, existingStars: Star[]) {
+  const newStars: Star[] = [];
+
+  // Simple collision detection based on percentage distance
+  const isValidPosition = (x: number, y: number, currentStars: Star[]) => {
+    for (const star of currentStars) {
+      const dx = star.x - x;
+      const dy = (star.y - y) * 1.5; // Aspect ratio adjustment (screens are taller than wide)
+      const distance = Math.sqrt(dx * dx + dy * dy);
+      if (distance < 18) return false; // Minimum distance threshold to prevent overlap
+    }
+    return true;
+  };
+
+  for (let i = 0; i < count; i++) {
+    let x = 0, y = 0, attempts = 0;
+    do {
+      x = Math.floor(Math.random() * 76) + 12; // 12% to 88%
+      y = Math.floor(Math.random() * 70) + 15; // 15% to 85%
+      attempts++;
+    } while (!isValidPosition(x, y, [...existingStars, ...newStars]) && attempts < 50);
+
+    newStars.push({
+      id: Math.random().toString(36).substring(7),
+      value: Math.floor(Math.random() * 9) + 1,
+      x,
+      y,
+    });
+  }
+
+  // Ensure at least one pair of 10 exists, picking a random combination
+  if (newStars.length >= 2) {
+    const val1 = Math.floor(Math.random() * 9) + 1;
+    newStars[0].value = val1;
+    newStars[1].value = 10 - val1;
+  }
+
+  return newStars;
+}
 
 export function Make10Game() {
-  const [stars, setStars] = useState<Star[]>([]);
+  const [stars, setStars] = useState<Star[]>(() => createStars(12, []));
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [score, setScore] = useState(0);
   const [combo, setCombo] = useState(0);
-
-  const createStars = (count: number, existingStars: Star[]) => {
-    const newStars: Star[] = [];
-    
-    // Simple collision detection based on percentage distance
-    const isValidPosition = (x: number, y: number, currentStars: Star[]) => {
-      for (const star of currentStars) {
-        const dx = star.x - x;
-        const dy = (star.y - y) * 1.5; // Aspect ratio adjustment (screens are taller than wide)
-        const distance = Math.sqrt(dx * dx + dy * dy);
-        if (distance < 18) return false; // Minimum distance threshold to prevent overlap
-      }
-      return true;
-    };
-
-    for (let i = 0; i < count; i++) {
-      let x = 0, y = 0, attempts = 0;
-      do {
-        x = Math.floor(Math.random() * 76) + 12; // 12% to 88%
-        y = Math.floor(Math.random() * 70) + 15; // 15% to 85%
-        attempts++;
-      } while (!isValidPosition(x, y, [...existingStars, ...newStars]) && attempts < 50);
-
-      newStars.push({
-        id: Math.random().toString(36).substring(7),
-        value: Math.floor(Math.random() * 9) + 1,
-        x,
-        y,
-      });
-    }
-    
-    // Ensure at least one pair of 10 exists, picking a random combination
-    if (newStars.length >= 2) {
-      const val1 = Math.floor(Math.random() * 9) + 1;
-      newStars[0].value = val1;
-      newStars[1].value = 10 - val1;
-    }
-    return newStars;
-  };
-
-  // Generate initial stars
-  useEffect(() => {
-    setStars(prev => [...prev, ...createStars(12, prev)]);
-  }, []);
-
-  // Replenish stars if running low
-  useEffect(() => {
-    if (stars.length > 0 && stars.length < 8) {
-      setStars(prev => [...prev, ...createStars(6, prev)]);
-    }
-  }, [stars.length]);
 
   const handleSelect = (id: string) => {
     if (selectedIds.includes(id)) {
@@ -95,7 +87,10 @@ export function Make10Game() {
         if (star1.value + star2.value === 10) {
           // Success! Merge them
           setTimeout(() => {
-            setStars(prev => prev.filter(s => s.id !== star1.id && s.id !== star2.id));
+            setStars(prev => {
+              const remaining = prev.filter(s => s.id !== star1.id && s.id !== star2.id);
+              return remaining.length < 8 ? [...remaining, ...createStars(6, remaining)] : remaining;
+            });
             setSelectedIds([]);
             setScore(s => s + 10 * (combo + 1));
             setCombo(c => c + 1);
