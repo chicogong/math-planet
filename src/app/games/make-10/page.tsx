@@ -20,16 +20,40 @@ export default function Make10Page() {
             探索数字的绝妙组合，建立极速数感直觉。
           </p>
         </div>
-        <div className="hidden md:flex items-center gap-4">
-          <button className="px-6 py-3 rounded-2xl bg-white/5 hover:bg-white/10 text-white font-bold transition-all border border-white/10 backdrop-blur-md flex items-center gap-2 hover:shadow-[0_0_20px_rgba(255,255,255,0.05)] hover:-translate-y-0.5">
-            <span className="text-lg">🏆</span> 排行榜
-          </button>
+        <div className="hidden md:grid grid-cols-3 gap-3 text-center">
+          <InfoPill value="60s" label="限时挑战" />
+          <InfoPill value="10" label="目标和" />
+          <InfoPill value="Combo" label="连续奖励" />
         </div>
       </header>
 
       <div className="flex-1 p-6 md:p-10 pt-6 md:pt-10 z-10 flex flex-col h-full max-w-7xl mx-auto w-full">
         <Make10Game />
       </div>
+
+      <section className="z-10 mx-auto grid w-full max-w-7xl gap-4 px-6 pb-8 md:grid-cols-3 md:px-10">
+        <ParentNote title="训练数感" text="把 1-9 的数字和 10 建立快速联系，是加减法心算的基础。" />
+        <ParentNote title="不刷题" text="孩子只需要观察、点击和尝试，错误会自然重置，不制造挫败感。" />
+        <ParentNote title="建议玩法" text="每天 1-2 轮即可。可以让孩子说出“为什么这两颗星能凑成 10”。" />
+      </section>
     </main>
+  );
+}
+
+function InfoPill({ value, label }: { value: string; label: string }) {
+  return (
+    <div className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 backdrop-blur-md">
+      <div className="text-sm font-black text-white">{value}</div>
+      <div className="mt-0.5 text-[10px] font-black uppercase tracking-widest text-indigo-200/45">{label}</div>
+    </div>
+  );
+}
+
+function ParentNote({ title, text }: { title: string; text: string }) {
+  return (
+    <div className="rounded-3xl border border-indigo-300/10 bg-white/[0.04] p-5 backdrop-blur-xl">
+      <h3 className="text-sm font-black text-white">{title}</h3>
+      <p className="mt-2 text-sm font-medium leading-6 text-indigo-100/55">{text}</p>
+    </div>
   );
 }

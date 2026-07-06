@@ -1,7 +1,11 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+
+const GAME_SECONDS = 60;
+const BEST_SCORE_KEY = 'math-planet-make10-best-score';
+const TODAY_BEST_KEY = 'math-planet-make10-today-best';
 
 type Star = {
   id: string;
@@ -62,12 +66,64 @@ function createStars(count: number, existingStars: Star[]) {
 }
 
 export function Make10Game() {
-  const [stars, setStars] = useState<Star[]>(() => createStars(12, []));
+  const [stars, setStars] = useState<Star[]>([]);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [score, setScore] = useState(0);
   const [combo, setCombo] = useState(0);
+  const [pairsFound, setPairsFound] = useState(0);
+  const [timeLeft, setTimeLeft] = useState(GAME_SECONDS);
+  const [phase, setPhase] = useState<'ready' | 'playing' | 'finished'>('ready');
+  const [bestScore, setBestScore] = useState(0);
+  const [todayBest, setTodayBest] = useState(0);
+
+  useEffect(() => {
+    const storedBest = Number(localStorage.getItem(BEST_SCORE_KEY) || 0);
+    const todayKey = new Date().toISOString().slice(0, 10);
+    const storedToday = JSON.parse(localStorage.getItem(TODAY_BEST_KEY) || 'null') as { date?: string; score?: number } | null;
+
+    setBestScore(Number.isFinite(storedBest) ? storedBest : 0);
+    setTodayBest(storedToday?.date === todayKey && typeof storedToday.score === 'number' ? storedToday.score : 0);
+  }, []);
+
+  useEffect(() => {
+    if (phase !== 'playing') return;
+
+    const timer = window.setInterval(() => {
+      setTimeLeft((current) => Math.max(0, current - 1));
+    }, 1000);
+
+    return () => window.clearInterval(timer);
+  }, [phase]);
+
+  useEffect(() => {
+    if (phase === 'playing' && timeLeft === 0) {
+      const todayKey = new Date().toISOString().slice(0, 10);
+      const nextBest = Math.max(bestScore, score);
+      const nextTodayBest = Math.max(todayBest, score);
+
+      setPhase('finished');
+      setSelectedIds([]);
+      setCombo(0);
+      setBestScore(nextBest);
+      setTodayBest(nextTodayBest);
+      localStorage.setItem(BEST_SCORE_KEY, String(nextBest));
+      localStorage.setItem(TODAY_BEST_KEY, JSON.stringify({ date: todayKey, score: nextTodayBest }));
+    }
+  }, [bestScore, phase, score, timeLeft, todayBest]);
+
+  const startGame = () => {
+    setStars(createStars(12, []));
+    setSelectedIds([]);
+    setScore(0);
+    setCombo(0);
+    setPairsFound(0);
+    setTimeLeft(GAME_SECONDS);
+    setPhase('playing');
+  };
 
   const handleSelect = (id: string) => {
+    if (phase !== 'playing') return;
+
     if (selectedIds.includes(id)) {
       setSelectedIds(selectedIds.filter(s => s !== id));
       return;
@@ -94,6 +150,7 @@ export function Make10Game() {
             setSelectedIds([]);
             setScore(s => s + 10 * (combo + 1));
             setCombo(c => c + 1);
+            setPairsFound(c => c + 1);
           }, 350); // Wait for merge animation
         } else {
           // Failure
@@ -122,6 +179,10 @@ export function Make10Game() {
             </div>
             <span className="text-white font-black text-2xl font-mono tracking-wider">{score}</span>
           </div>
+          <div className="px-5 py-3 bg-[#0a0a2a]/80 rounded-2xl border border-indigo-500/30 backdrop-blur-xl flex items-center gap-3 shadow-[0_8px_30px_rgba(0,0,0,0.2)]">
+            <span className="text-lg">⏱️</span>
+            <span className="text-white font-black text-2xl font-mono tracking-wider">{timeLeft}</span>
+          </div>
           <AnimatePresence mode="popLayout">
             {combo > 1 && (
               <motion.div 
@@ -138,7 +199,7 @@ export function Make10Game() {
         </div>
         <div className="bg-indigo-900/30 px-5 py-2 rounded-full border border-indigo-500/20 backdrop-blur-md hidden md:block">
           <span className="text-indigo-200/80 font-bold uppercase tracking-widest text-xs">
-            任务：找到和为 10 的两颗星星
+            60 秒挑战：找到和为 10 的两颗星星
           </span>
         </div>
       </div>
@@ -215,6 +276,65 @@ export function Make10Game() {
            )
         })}
       </div>
+
+      <AnimatePresence>
+        {phase !== 'playing' && (
+          <motion.div
+            key={phase}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="absolute inset-0 z-40 flex items-center justify-center bg-[#05051a]/82 p-6 backdrop-blur-xl"
+          >
+            <motion.div
+              initial={{ y: 18, scale: 0.96 }}
+              animate={{ y: 0, scale: 1 }}
+              exit={{ y: -18, scale: 0.96 }}
+              className="w-full max-w-xl rounded-[2rem] border border-indigo-300/20 bg-white/10 p-6 text-center shadow-[0_30px_100px_rgba(0,0,0,0.36)] md:p-8"
+            >
+              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-3xl bg-gradient-to-tr from-yellow-300 to-orange-500 text-3xl shadow-[0_0_40px_rgba(250,204,21,0.35)]">
+                ⭐
+              </div>
+              <p className="mt-5 text-xs font-black uppercase tracking-[0.24em] text-indigo-200/70">
+                Make 10 · Number Sense
+              </p>
+              <h3 className="mt-3 text-3xl font-black tracking-tight text-white md:text-4xl">
+                {phase === 'ready' ? '60 秒凑十挑战' : '挑战完成'}
+              </h3>
+              <p className="mt-3 text-sm font-medium leading-6 text-indigo-100/70 md:text-base">
+                {phase === 'ready'
+                  ? '点击两颗数字星星，让它们相加等于 10。连续正确会获得 Combo 加成。'
+                  : `本轮找到 ${pairsFound} 组凑十组合，得分 ${score}。`}
+              </p>
+
+              <div className="mt-6 grid grid-cols-3 gap-3">
+                <ResultStat value={String(bestScore)} label="历史最高" />
+                <ResultStat value={String(todayBest)} label="今日最佳" />
+                <ResultStat value={String(pairsFound)} label="本轮组合" />
+              </div>
+
+              <button
+                onClick={startGame}
+                className="mt-7 w-full rounded-2xl bg-white px-6 py-4 text-sm font-black uppercase tracking-widest text-slate-950 shadow-[0_18px_60px_rgba(255,255,255,0.16)] transition hover:-translate-y-0.5 hover:bg-yellow-100"
+              >
+                {phase === 'ready' ? '开始挑战' : '再玩一次'}
+              </button>
+              <p className="mt-4 text-xs font-medium leading-5 text-indigo-100/45">
+                家长提示：凑十练习能帮助孩子建立 10 的分解、合成和快速心算直觉。
+              </p>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+function ResultStat({ value, label }: { value: string; label: string }) {
+  return (
+    <div className="rounded-2xl border border-white/10 bg-black/20 p-3">
+      <div className="text-2xl font-black text-white">{value}</div>
+      <div className="mt-1 text-[10px] font-black uppercase tracking-widest text-indigo-100/45">{label}</div>
     </div>
   );
 }
