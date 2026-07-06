@@ -15,8 +15,23 @@ const geistMono = Geist_Mono({
 import { Sidebar } from "@/components/Sidebar";
 
 export const metadata: Metadata = {
-  title: "Math Planet - Aimake Universe",
-  description: "Kids math learning games",
+  metadataBase: new URL("https://math.aimake.cc"),
+  title: {
+    default: "Math Planet | 数学星球",
+    template: "%s | Math Planet",
+  },
+  description: "面向 3-12 岁孩子的数学思维小游戏：数感、运算、空间、逻辑和生活数学，无广告、免登录、低压力练习。",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: "Math Planet | 数学星球",
+    description: "把数学思维变成一场星际游戏。",
+    url: "https://math.aimake.cc",
+    siteName: "Math Planet",
+    locale: "zh_CN",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
