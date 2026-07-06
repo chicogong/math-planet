@@ -49,8 +49,47 @@ export default function Home() {
     },
   ];
 
+  const playPaths = [
+    {
+      age: "3-5 岁",
+      title: "先玩形状，再认识 10",
+      steps: ["形状拼图", "凑十星星"],
+      note: "从观察、拖拽和配对开始，不急着做算式。",
+      href: "/games/shape-puzzle",
+    },
+    {
+      age: "6-8 岁",
+      title: "数感 + 运算 + 生活场景",
+      steps: ["凑十星星", "陨石算术", "生活超市"],
+      note: "每天 5 分钟，先建立心算反应，再用预算任务迁移到真实生活。",
+      href: "/games/make-10",
+    },
+    {
+      age: "9-12 岁",
+      title: "推理、策略和问题解决",
+      steps: ["逻辑规律", "生活超市", "陨石算术"],
+      note: "鼓励孩子解释选择原因，比答对更重要。",
+      href: "/games/logic-pattern",
+    },
+  ];
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Math Planet",
+    alternateName: "数学星球",
+    url: "https://math.aimake.cc",
+    description: "面向 3-12 岁孩子的数学思维小游戏：数感、运算、空间、逻辑和生活数学。",
+    publisher: {
+      "@type": "Organization",
+      name: "Aimake Universe",
+      url: "https://aimake.cc",
+    },
+  };
+
   return (
     <main className="min-h-full bg-[radial-gradient(ellipse_at_top,_rgba(125,211,252,0.42),_transparent_58%),linear-gradient(135deg,#f0f9ff_0%,#ffffff_48%,#fff7ed_100%)] px-5 py-8 text-slate-900 md:px-10 md:py-12">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <section className="mx-auto flex max-w-7xl flex-col gap-10">
         <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-end">
           <div className="space-y-6">
@@ -115,6 +154,38 @@ export default function Home() {
             </Link>
           ))}
         </div>
+
+        <section className="rounded-[2rem] border border-sky-200 bg-white/78 p-5 shadow-[0_24px_90px_rgba(14,165,233,0.12)] backdrop-blur-2xl md:p-7">
+          <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="text-xs font-black uppercase tracking-[0.24em] text-sky-600">Play path</p>
+              <h2 className="mt-2 text-3xl font-black tracking-tight text-slate-950 md:text-4xl">不知道从哪开始？按年龄选一条路线。</h2>
+            </div>
+            <p className="max-w-xl text-sm font-semibold leading-6 text-slate-600">
+              每条路线都适合短时间游玩。家长只需要陪孩子说出“为什么这样选”，不用变成刷题监督。
+            </p>
+          </div>
+
+          <div className="mt-6 grid gap-4 lg:grid-cols-3">
+            {playPaths.map((path) => (
+              <Link key={path.age} href={path.href} className="group rounded-[1.5rem] border border-sky-100 bg-sky-50/70 p-5 transition hover:-translate-y-1 hover:border-sky-300 hover:bg-white hover:shadow-[0_18px_50px_rgba(14,165,233,0.12)]">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="rounded-full bg-slate-950 px-3 py-1 text-xs font-black text-white">{path.age}</span>
+                  <span className="text-sm font-black text-orange-600 transition group-hover:translate-x-1">开始 →</span>
+                </div>
+                <h3 className="mt-5 text-2xl font-black tracking-tight text-slate-950">{path.title}</h3>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {path.steps.map((step) => (
+                    <span key={step} className="rounded-full border border-white bg-white/82 px-3 py-1 text-xs font-black text-sky-700 shadow-sm">
+                      {step}
+                    </span>
+                  ))}
+                </div>
+                <p className="mt-4 text-sm font-medium leading-6 text-slate-600">{path.note}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
       </section>
     </main>
   );
