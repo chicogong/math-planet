@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -25,6 +25,20 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  applicationName: "Math Planet",
+  appleWebApp: {
+    capable: true,
+    title: "Math Planet",
+    statusBarStyle: "default",
+  },
+  formatDetection: {
+    telephone: false,
+  },
+  icons: {
+    icon: "/icon?size=512",
+    apple: "/apple-icon?size=180",
+  },
+  manifest: "/manifest.webmanifest",
   openGraph: {
     title: "Math Planet | 数学星球",
     description: "把数学思维变成一场星际游戏。",
@@ -33,6 +47,11 @@ export const metadata: Metadata = {
     locale: "zh_CN",
     type: "website",
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0284c7",
+  colorScheme: "light",
 };
 
 export default function RootLayout({
