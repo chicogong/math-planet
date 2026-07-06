@@ -59,6 +59,7 @@ export function LifeMarketGame() {
   const [missionIndex, setMissionIndex] = useState(0);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [score, setScore] = useState(0);
+  const [completed, setCompleted] = useState(false);
   const mission = missions[missionIndex];
 
   const selectedProducts = mission.products.filter((product) => selectedIds.includes(product.id));
@@ -77,8 +78,46 @@ export function LifeMarketGame() {
 
     setScore((current) => current + 100 + remaining * 5);
     setSelectedIds([]);
-    setMissionIndex((current) => (current + 1) % missions.length);
+    if (missionIndex === missions.length - 1) {
+      setCompleted(true);
+      return;
+    }
+    setMissionIndex((current) => current + 1);
   };
+
+  const restart = () => {
+    setMissionIndex(0);
+    setSelectedIds([]);
+    setScore(0);
+    setCompleted(false);
+  };
+
+  if (completed) {
+    return (
+      <div className="relative flex h-full flex-col items-center justify-center overflow-hidden rounded-[2.5rem] border border-emerald-200 bg-white/82 p-8 text-center shadow-[0_24px_80px_rgba(16,185,129,0.16)] backdrop-blur-xl">
+        <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-emerald-200/55 blur-3xl" />
+        <div className="absolute -bottom-28 -left-24 h-80 w-80 rounded-full bg-yellow-200/55 blur-3xl" />
+        <div className="relative z-10 max-w-2xl">
+          <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-[2rem] bg-emerald-100 text-5xl shadow-inner">🛒</div>
+          <p className="mt-8 text-xs font-black uppercase tracking-[0.28em] text-emerald-600">Market complete</p>
+          <h3 className="mt-3 text-4xl font-black tracking-tight text-slate-950 md:text-6xl">生活超市通关！</h3>
+          <p className="mt-4 text-lg font-semibold leading-8 text-slate-600">
+            你完成了 3 份购物任务，练习了清单核对、预算控制和剩余金额计算。
+          </p>
+          <div className="mx-auto mt-8 grid max-w-md grid-cols-2 gap-3">
+            <InfoCard icon={<CheckCircle2 className="h-5 w-5" />} label="任务" value={`${missions.length}/3`} />
+            <InfoCard icon={<Coins className="h-5 w-5" />} label="积分" value={String(score)} />
+          </div>
+          <button
+            onClick={restart}
+            className="mt-8 rounded-2xl bg-emerald-600 px-7 py-4 text-sm font-black uppercase tracking-widest text-white shadow-[0_14px_34px_rgba(16,185,129,0.22)] transition hover:-translate-y-0.5 hover:bg-emerald-500"
+          >
+            再逛一次超市
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="relative flex h-full flex-col overflow-hidden rounded-[2.5rem] border border-emerald-200 bg-white/82 shadow-[0_24px_80px_rgba(16,185,129,0.16)] backdrop-blur-xl">
@@ -162,7 +201,7 @@ export function LifeMarketGame() {
           disabled={!isComplete}
           className="rounded-2xl bg-emerald-600 px-6 py-3 text-sm font-black uppercase tracking-widest text-white shadow-[0_14px_34px_rgba(16,185,129,0.22)] transition enabled:hover:-translate-y-0.5 enabled:hover:bg-emerald-500 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:shadow-none"
         >
-          结账并进入下一关
+          {missionIndex === missions.length - 1 ? "结账并完成任务" : "结账并进入下一关"}
         </button>
       </div>
 
