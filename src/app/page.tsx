@@ -1,6 +1,5 @@
 import { redirect } from "next/navigation";
 
 export default function Home() {
-  // Redirect to the first game for now
-  redirect("/games/make-10");
+  redirect("/games/meteor-math");
 }
