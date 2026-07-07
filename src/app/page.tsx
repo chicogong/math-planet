@@ -108,10 +108,10 @@ export default function Home() {
               </p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row">
-              <Link href="/games/make-10" className="rounded-2xl bg-slate-950 px-6 py-4 text-center text-sm font-black uppercase tracking-widest text-white shadow-[0_18px_60px_rgba(15,23,42,0.18)] transition hover:-translate-y-0.5 hover:bg-slate-800">
+              <Link href="/games/make-10" prefetch={false} className="rounded-2xl bg-slate-950 px-6 py-4 text-center text-sm font-black uppercase tracking-widest text-white shadow-[0_18px_60px_rgba(15,23,42,0.18)] transition hover:-translate-y-0.5 hover:bg-slate-800">
                 开始凑十星星
               </Link>
-              <Link href="/games/meteor-math" className="rounded-2xl border border-sky-200 bg-white/75 px-6 py-4 text-center text-sm font-black uppercase tracking-widest text-sky-700 backdrop-blur-xl transition hover:-translate-y-0.5 hover:bg-sky-50">
+              <Link href="/games/meteor-math" prefetch={false} className="rounded-2xl border border-sky-200 bg-white/75 px-6 py-4 text-center text-sm font-black uppercase tracking-widest text-sky-700 backdrop-blur-xl transition hover:-translate-y-0.5 hover:bg-sky-50">
                 试玩陨石算术
               </Link>
               <Link href="/parents" className="rounded-2xl border border-orange-200 bg-orange-50/80 px-6 py-4 text-center text-sm font-black uppercase tracking-widest text-orange-700 transition hover:-translate-y-0.5 hover:bg-orange-100">
@@ -137,7 +137,7 @@ export default function Home() {
 
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
           {games.map((game) => (
-            <Link key={game.href} href={game.href} className="group relative overflow-hidden rounded-[1.75rem] border border-sky-200 bg-white/80 p-5 shadow-[0_20px_70px_rgba(14,165,233,0.12)] backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-sky-300 hover:bg-white">
+            <Link key={game.href} href={game.href} prefetch={false} className="group relative overflow-hidden rounded-[1.75rem] border border-sky-200 bg-white/80 p-5 shadow-[0_20px_70px_rgba(14,165,233,0.12)] backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-sky-300 hover:bg-white">
               <div className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${game.color}`} />
               <div className="flex items-start justify-between gap-4">
                 <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-sky-50 text-3xl shadow-inner">
@@ -173,7 +173,7 @@ export default function Home() {
 
           <div className="mt-6 grid gap-4 lg:grid-cols-3">
             {playPaths.map((path) => (
-              <Link key={path.age} href={path.href} className="group rounded-[1.5rem] border border-sky-100 bg-sky-50/70 p-5 transition hover:-translate-y-1 hover:border-sky-300 hover:bg-white hover:shadow-[0_18px_50px_rgba(14,165,233,0.12)]">
+              <Link key={path.age} href={path.href} prefetch={false} className="group rounded-[1.5rem] border border-sky-100 bg-sky-50/70 p-5 transition hover:-translate-y-1 hover:border-sky-300 hover:bg-white hover:shadow-[0_18px_50px_rgba(14,165,233,0.12)]">
                 <div className="flex items-center justify-between gap-3">
                   <span className="rounded-full bg-slate-950 px-3 py-1 text-xs font-black text-white">{path.age}</span>
                   <span className="text-sm font-black text-orange-600 transition group-hover:translate-x-1">开始 →</span>

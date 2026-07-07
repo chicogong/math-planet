@@ -70,7 +70,7 @@ function NavButton({ href, currentPath, active, comingSoon = false, icon, label,
   }
 
   return (
-    <Link href={href} className={className} aria-current={isActive ? "page" : undefined} aria-label={`${label}，${desc}`}>
+    <Link href={href} prefetch={false} className={className} aria-current={isActive ? "page" : undefined} aria-label={`${label}，${desc}`}>
       {content}
     </Link>
   );
