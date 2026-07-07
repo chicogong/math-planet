@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import confetti from 'canvas-confetti';
 
 const GAME_SECONDS = 60;
 const BEST_SCORE_KEY = 'math-planet-make10-best-score';
@@ -25,7 +26,7 @@ const backgroundStars = Array.from({ length: 30 }, (_, i) => {
   };
 });
 
-function createStars(count: number, existingStars: Star[]) {
+function createStars(count: number, existingStars: Star[], targetSum: number = 10) {
   const newStars: Star[] = [];
 
   // Simple collision detection based on percentage distance
@@ -49,7 +50,7 @@ function createStars(count: number, existingStars: Star[]) {
 
     newStars.push({
       id: Math.random().toString(36).substring(7),
-      value: Math.floor(Math.random() * 9) + 1,
+      value: Math.floor(Math.random() * (targetSum - 1)) + 1,
       x,
       y,
     });
@@ -57,15 +58,16 @@ function createStars(count: number, existingStars: Star[]) {
 
   // Ensure at least one pair of 10 exists, picking a random combination
   if (newStars.length >= 2) {
-    const val1 = Math.floor(Math.random() * 9) + 1;
+    const val1 = Math.floor(Math.random() * (targetSum - 1)) + 1;
     newStars[0].value = val1;
-    newStars[1].value = 10 - val1;
+    newStars[1].value = targetSum - val1;
   }
 
   return newStars;
 }
 
 export function Make10Game() {
+  const targetSum = 10;
   const [stars, setStars] = useState<Star[]>([]);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [score, setScore] = useState(0);
@@ -112,7 +114,7 @@ export function Make10Game() {
   }, [bestScore, phase, score, timeLeft, todayBest]);
 
   const startGame = () => {
-    setStars(createStars(12, []));
+    setStars(createStars(12, [], targetSum));
     setSelectedIds([]);
     setScore(0);
     setCombo(0);
@@ -140,12 +142,21 @@ export function Make10Game() {
       const star2 = stars.find(s => s.id === newSelection[1]);
       
       if (star1 && star2) {
-        if (star1.value + star2.value === 10) {
+        if (star1.value + star2.value === targetSum) {
+          const mergeX = (star1.x + star2.x) / 2;
+          const mergeY = (star1.y + star2.y) / 2;
+          confetti({
+            particleCount: 30 + combo * 10,
+            spread: 70,
+            origin: { x: mergeX / 100, y: mergeY / 100 },
+            colors: ['#facc15', '#fb923c', '#818cf8', '#34d399'],
+            zIndex: 100
+          });
           // Success! Merge them
           setTimeout(() => {
             setStars(prev => {
               const remaining = prev.filter(s => s.id !== star1.id && s.id !== star2.id);
-              return remaining.length < 8 ? [...remaining, ...createStars(6, remaining)] : remaining;
+              return remaining.length < 8 ? [...remaining, ...createStars(6, remaining, targetSum)] : remaining;
             });
             setSelectedIds([]);
             setScore(s => s + 10 * (combo + 1));
@@ -199,7 +210,7 @@ export function Make10Game() {
         </div>
         <div className="bg-white/70 px-5 py-2 rounded-full border border-indigo-200 backdrop-blur-md hidden md:block shadow-sm">
           <span className="text-indigo-700 font-bold uppercase tracking-widest text-xs">
-            60 秒挑战：找到和为 10 的两颗星星
+            60 秒挑战：找到和为 {targetSum} 的两颗星星
           </span>
         </div>
       </div>
@@ -212,8 +223,8 @@ export function Make10Game() {
             const isPairing = selectedIds.length === 2 && isSelected;
             const star1 = stars.find(s => s.id === selectedIds[0]);
             const star2 = stars.find(s => s.id === selectedIds[1]);
-            const isSuccess = isPairing && star1 && star2 && (star1.value + star2.value === 10);
-            const isFail = isPairing && star1 && star2 && (star1.value + star2.value !== 10);
+            const isSuccess = isPairing && star1 && star2 && (star1.value + star2.value === targetSum);
+            const isFail = isPairing && star1 && star2 && (star1.value + star2.value !== targetSum);
 
             // Calculate center point if success
             const mergeX = isSuccess && star1 && star2 ? (star1.x + star2.x) / 2 : star.x;
@@ -299,11 +310,11 @@ export function Make10Game() {
                 Make 10 · Number Sense
               </p>
               <h3 className="mt-3 text-3xl font-black tracking-tight text-slate-950 md:text-4xl">
-                {phase === 'ready' ? '60 秒凑十挑战' : '挑战完成'}
+                {phase === 'ready' ? '60 秒目标数挑战' : '挑战完成'}
               </h3>
               <p className="mt-3 text-sm font-medium leading-6 text-slate-600 md:text-base">
                 {phase === 'ready'
-                  ? '点击两颗数字星星，让它们相加等于 10。连续正确会获得 Combo 加成。'
+                  ? '点击两颗数字星星，让它们相加等于 {targetSum}。连续正确会获得 Combo 加成。'
                   : `本轮找到 ${pairsFound} 组凑十组合，得分 ${score}。`}
               </p>
 

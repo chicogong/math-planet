@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Crosshair, Target } from 'lucide-react';
+import confetti from 'canvas-confetti';
 
 type Meteor = {
   id: string;
@@ -97,6 +98,13 @@ export function MeteorMathGame() {
       .sort((a, b) => b.y - a.y)[0];
 
     if (target) {
+      confetti({
+        particleCount: 20,
+        spread: 60,
+        origin: { x: target.x / 100, y: target.y / 100 },
+        colors: ['#38bdf8', '#fb923c', '#facc15'],
+        zIndex: 100
+      });
       // Destroy
       setMeteors(prev => prev.filter(m => m.id !== target.id));
       setScore(s => s + 100);
