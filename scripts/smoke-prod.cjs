@@ -24,6 +24,9 @@ async function checkRoute(browser, route, viewport) {
   const response = await page.goto(`${baseUrl}${route.path}`, { waitUntil: "networkidle", timeout: 60000 });
   const result = await page.evaluate((expectedText) => ({
     finalUrl: location.href,
+    htmlLang: document.documentElement.lang,
+    hasSkipLink: !!document.querySelector("a[href='#main-content']"),
+    activeNavCount: document.querySelectorAll("nav a[aria-current='page']").length,
     bodyHasExpectedText: document.body.innerText.includes(expectedText),
     navLinks: Array.from(document.querySelectorAll("nav a")).map((link) => link.getAttribute("href")),
     horizontalOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -47,7 +50,10 @@ async function checkRoute(browser, route, viewport) {
 
   await browser.close();
 
-  const failures = results.filter((result) => result.httpStatus !== 200 || !result.bodyHasExpectedText || result.horizontalOverflow > 1 || result.consoleMessages.length > 0);
+  const failures = results.filter((result) => {
+    const expectedActiveNavCount = result.route === "/" || result.route === "/parents" || result.route === "/privacy" ? 0 : 1;
+    return result.httpStatus !== 200 || !result.bodyHasExpectedText || result.htmlLang !== "zh-CN" || !result.hasSkipLink || result.activeNavCount !== expectedActiveNavCount || result.horizontalOverflow > 1 || result.consoleMessages.length > 0;
+  });
   console.log(JSON.stringify({ baseUrl, failures, checked: results.length }, null, 2));
   if (failures.length > 0) process.exit(1);
 })();

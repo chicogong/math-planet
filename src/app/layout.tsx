@@ -61,11 +61,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="zh-CN">
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+        <a href="#main-content" className="skip-link">
+          跳到主要内容
+        </a>
         <div className="flex h-screen w-full bg-sky-50 overflow-hidden text-slate-900 selection:bg-sky-300/40 font-sans">
           <Sidebar />
-          <div className="flex-1 min-w-0 flex flex-col h-full overflow-y-auto overflow-x-hidden relative">
+          <div id="main-content" tabIndex={-1} className="flex-1 min-w-0 flex flex-col h-full overflow-y-auto overflow-x-hidden relative outline-none">
             {children}
           </div>
         </div>
