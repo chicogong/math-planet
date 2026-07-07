@@ -6,7 +6,11 @@
     "dev": "next dev --turbopack",
     "build": "next build --turbopack",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:smoke": "node scripts/smoke-prod.cjs",
+    "test:e2e": "node scripts/e2e-prod.cjs",
+    "test:pwa": "node scripts/check-pwa.cjs",
+    "test:prod": "npm run test:smoke && npm run test:e2e && npm run test:pwa"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

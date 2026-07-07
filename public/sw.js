@@ -6,6 +6,8 @@ const CORE_ASSETS = [
   "/games/shape-puzzle",
   "/games/logic-pattern",
   "/games/life-market",
+  "/parents",
+  "/privacy",
   "/manifest.webmanifest",
   "/icon?size=192",
   "/icon?size=512",

@@ -9,6 +9,8 @@ const routes = [
   "/games/shape-puzzle",
   "/games/logic-pattern",
   "/games/life-market",
+  "/parents",
+  "/privacy",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

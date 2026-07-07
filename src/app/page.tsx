@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LocalProgressCard } from "@/components/LocalProgressCard";
 
 export default function Home() {
   const games = [
@@ -113,6 +114,9 @@ export default function Home() {
               <Link href="/games/meteor-math" className="rounded-2xl border border-sky-200 bg-white/75 px-6 py-4 text-center text-sm font-black uppercase tracking-widest text-sky-700 backdrop-blur-xl transition hover:-translate-y-0.5 hover:bg-sky-50">
                 试玩陨石算术
               </Link>
+              <Link href="/parents" className="rounded-2xl border border-orange-200 bg-orange-50/80 px-6 py-4 text-center text-sm font-black uppercase tracking-widest text-orange-700 transition hover:-translate-y-0.5 hover:bg-orange-100">
+                家长说明
+              </Link>
             </div>
           </div>
 
@@ -164,6 +168,7 @@ export default function Home() {
             <p className="max-w-xl text-sm font-semibold leading-6 text-slate-600">
               每条路线都适合短时间游玩。家长只需要陪孩子说出“为什么这样选”，不用变成刷题监督。
             </p>
+            <Link href="/privacy" className="text-sm font-black uppercase tracking-widest text-sky-700">隐私说明 →</Link>
           </div>
 
           <div className="mt-6 grid gap-4 lg:grid-cols-3">
@@ -186,6 +191,8 @@ export default function Home() {
             ))}
           </div>
         </section>
+
+        <LocalProgressCard />
       </section>
     </main>
   );

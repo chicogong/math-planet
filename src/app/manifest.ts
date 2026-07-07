@@ -54,6 +54,13 @@ export default function manifest(): MetadataRoute.Manifest {
         url: "/games/life-market",
         icons: [{ src: "/icon?size=192", sizes: "192x192", type: "image/png" }],
       },
+      {
+        name: "家长说明",
+        short_name: "家长",
+        description: "了解 Math Planet 的学习建议和隐私说明。",
+        url: "/parents",
+        icons: [{ src: "/icon?size=192", sizes: "192x192", type: "image/png" }],
+      },
     ],
   };
 }
