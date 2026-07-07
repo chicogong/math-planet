@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, Coins, ShoppingBasket, Wallet } from "lucide-react";
+import confetti from "canvas-confetti";
 
 type Product = {
   id: string;
@@ -85,6 +86,8 @@ export function LifeMarketGame() {
 
   const nextMission = () => {
     if (!isComplete) return;
+
+    confetti({ particleCount: 80, spread: 70, origin: { y: 0.6 }, colors: ['#10b981', '#facc15', '#f472b6'] });
 
     const nextScore = score + 100 + remaining * 5;
     setScore(nextScore);

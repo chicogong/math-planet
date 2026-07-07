@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, Trophy, RotateCcw, ArrowRight } from "lucide-react";
+import confetti from "canvas-confetti";
 
 // The levels for our Shape Puzzle game
 const LEVELS = [
@@ -55,6 +56,12 @@ export function ShapePuzzleGame() {
     if (isLevelComplete && level.slots.length > 0) {
       setTimeout(() => setShowCelebration(true), 500);
       setScore(s => s + 100);
+      confetti({
+        particleCount: 100,
+        spread: 100,
+        origin: { y: 0.5 },
+        colors: ['#facc15', '#60a5fa', '#f87171']
+      });
     }
   }, [isLevelComplete, level.slots.length]);
 

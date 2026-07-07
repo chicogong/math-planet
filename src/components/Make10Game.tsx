@@ -56,7 +56,7 @@ function createStars(count: number, existingStars: Star[], targetSum: number = 1
     });
   }
 
-  // Ensure at least one pair of 10 exists, picking a random combination
+  // Ensure at least one valid pair exists, picking a random combination.
   if (newStars.length >= 2) {
     const val1 = Math.floor(Math.random() * (targetSum - 1)) + 1;
     newStars[0].value = val1;
@@ -314,7 +314,7 @@ export function Make10Game() {
               </h3>
               <p className="mt-3 text-sm font-medium leading-6 text-slate-600 md:text-base">
                 {phase === 'ready'
-                  ? '点击两颗数字星星，让它们相加等于 {targetSum}。连续正确会获得 Combo 加成。'
+                  ? `点击两颗数字星星，让它们相加等于 ${targetSum}。连续正确会获得 Combo 加成。`
                   : `本轮找到 ${pairsFound} 组凑十组合，得分 ${score}。`}
               </p>
 
