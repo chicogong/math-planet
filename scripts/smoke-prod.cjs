@@ -9,7 +9,7 @@ const routes = [
   { path: "/games/shape-puzzle", text: "空间星域" },
   { path: "/games/logic-pattern", text: "逻辑星域" },
   { path: "/games/life-market", text: "生活星域" },
-  { path: "/parents", text: "家长说明" },
+  { path: "/parents", text: "让孩子用游戏理解数学" },
   { path: "/privacy", text: "隐私说明" },
 ];
 
