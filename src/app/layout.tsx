@@ -14,6 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 import { Sidebar } from "@/components/Sidebar";
+import { ServiceWorkerRegistration } from "@/components/ServiceWorkerRegistration";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://math.aimake.cc"),
@@ -68,6 +69,7 @@ export default function RootLayout({
             {children}
           </div>
         </div>
+        <ServiceWorkerRegistration />
         <Analytics />
       </body>
     </html>
