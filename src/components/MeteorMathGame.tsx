@@ -124,7 +124,7 @@ export function MeteorMathGame() {
   };
 
   return (
-    <div className="relative w-full h-full bg-white/78 backdrop-blur-xl rounded-[2.5rem] overflow-hidden border border-sky-200 shadow-[0_24px_80px_rgba(14,165,233,0.16)] flex flex-col group cursor-crosshair">
+    <div className="relative w-full h-full bg-white/78  rounded-[2.5rem] overflow-hidden border border-sky-200 shadow-[0_24px_80px_rgba(14,165,233,0.16)] flex flex-col group cursor-crosshair">
       
       {/* Background Grid */}
       <div className="absolute inset-0 bg-[linear-gradient(rgba(14,165,233,0.13)_1px,transparent_1px),linear-gradient(90deg,rgba(14,165,233,0.13)_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none opacity-50"></div>
@@ -134,14 +134,14 @@ export function MeteorMathGame() {
       {/* HUD */}
       <div className="absolute top-0 w-full p-6 flex justify-between items-center z-20 pointer-events-none">
         <div className="flex items-center gap-4">
-          <div className="px-5 py-2 bg-white/80 rounded-xl border border-rose-200 backdrop-blur-md flex items-center gap-2 shadow-[0_8px_24px_rgba(244,63,94,0.12)]">
+          <div className="px-5 py-2 bg-white/80 rounded-xl border border-rose-200  flex items-center gap-2 shadow-[0_8px_24px_rgba(244,63,94,0.12)]">
             {Array.from({ length: 3 }).map((_, i) => (
               <span key={i} className={`text-xl ${i < health ? 'text-red-500 drop-shadow-[0_0_8px_rgba(239,68,68,0.32)]' : 'text-slate-300'} transition-colors`}>
                 ❤️
               </span>
             ))}
           </div>
-          <div className="px-6 py-2 bg-white/80 rounded-xl border border-cyan-200 backdrop-blur-md flex items-center gap-3 shadow-[0_8px_24px_rgba(6,182,212,0.12)]">
+          <div className="px-6 py-2 bg-white/80 rounded-xl border border-cyan-200  flex items-center gap-3 shadow-[0_8px_24px_rgba(6,182,212,0.12)]">
             <Target className="text-cyan-600 w-5 h-5" />
             <span className="text-slate-900 font-black text-xl font-mono tracking-wider">{score}</span>
           </div>
@@ -188,7 +188,7 @@ export function MeteorMathGame() {
       </div>
 
       {/* Control Deck */}
-      <div className="h-28 bg-white/88 border-t border-sky-200 backdrop-blur-xl p-6 flex flex-col items-center justify-center relative z-20 shadow-[0_-18px_40px_rgba(14,165,233,0.08)]">
+      <div className="h-28 bg-white/88 border-t border-sky-200  p-6 flex flex-col items-center justify-center relative z-20 shadow-[0_-18px_40px_rgba(14,165,233,0.08)]">
         <form onSubmit={handleSubmit} className="w-full max-w-sm relative group">
           <div className="absolute inset-0 bg-cyan-300/30 rounded-2xl blur-xl group-focus-within:bg-cyan-300/60 transition-colors"></div>
           <div className="relative flex items-center bg-white rounded-2xl border border-cyan-300 shadow-inner overflow-hidden">
@@ -216,7 +216,7 @@ export function MeteorMathGame() {
             initial={{ opacity: 0 }} 
             animate={{ opacity: 1 }} 
             exit={{ opacity: 0 }}
-            className="absolute inset-0 bg-white/88 backdrop-blur-md z-50 flex flex-col items-center justify-center"
+            className="absolute inset-0 bg-white/88  z-50 flex flex-col items-center justify-center"
           >
             <h2 className="text-6xl font-black text-red-500 drop-shadow-[0_0_30px_rgba(239,68,68,0.8)] mb-4">BASE DESTROYED</h2>
             <p className="text-2xl text-slate-600 mb-8 font-mono">最终得分: <span className="text-cyan-600 font-black">{score}</span></p>

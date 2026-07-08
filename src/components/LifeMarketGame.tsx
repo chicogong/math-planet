@@ -112,7 +112,7 @@ export function LifeMarketGame() {
 
   if (completed) {
     return (
-      <div className="relative flex h-full flex-col items-center justify-center overflow-hidden rounded-[2.5rem] border border-emerald-200 bg-white/82 p-8 text-center shadow-[0_24px_80px_rgba(16,185,129,0.16)] backdrop-blur-xl">
+      <div className="relative flex h-full flex-col items-center justify-center overflow-hidden rounded-[2.5rem] border border-emerald-200 bg-white/82 p-8 text-center shadow-[0_24px_80px_rgba(16,185,129,0.16)] ">
         <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-emerald-200/55 blur-3xl" />
         <div className="absolute -bottom-28 -left-24 h-80 w-80 rounded-full bg-yellow-200/55 blur-3xl" />
         <div className="relative z-10 max-w-2xl">
@@ -139,7 +139,7 @@ export function LifeMarketGame() {
   }
 
   return (
-    <div className="relative flex h-full flex-col overflow-hidden rounded-[2.5rem] border border-emerald-200 bg-white/82 shadow-[0_24px_80px_rgba(16,185,129,0.16)] backdrop-blur-xl">
+    <div className="relative flex h-full flex-col overflow-hidden rounded-[2.5rem] border border-emerald-200 bg-white/82 shadow-[0_24px_80px_rgba(16,185,129,0.16)] ">
       <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-emerald-200/55 blur-3xl" />
       <div className="absolute -bottom-28 -left-24 h-80 w-80 rounded-full bg-yellow-200/55 blur-3xl" />
 
@@ -230,7 +230,7 @@ export function LifeMarketGame() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 12 }}
-            className="absolute right-6 top-28 z-20 rounded-2xl border border-emerald-200 bg-white/92 px-5 py-3 text-sm font-black text-emerald-700 shadow-[0_16px_40px_rgba(16,185,129,0.18)] backdrop-blur-xl"
+            className="absolute right-6 top-28 z-20 rounded-2xl border border-emerald-200 bg-white/92 px-5 py-3 text-sm font-black text-emerald-700 shadow-[0_16px_40px_rgba(16,185,129,0.18)] "
           >
             清单完成，还剩 ¥{remaining}！
           </motion.div>

@@ -175,7 +175,7 @@ export function Make10Game() {
   };
 
   return (
-    <div className="relative w-full h-full bg-white/78 backdrop-blur-xl rounded-[2.5rem] overflow-hidden border border-indigo-200 shadow-[0_24px_80px_rgba(99,102,241,0.15)] flex flex-col group">
+    <div className="relative w-full h-full bg-white/78  rounded-[2.5rem] overflow-hidden border border-indigo-200 shadow-[0_24px_80px_rgba(99,102,241,0.15)] flex flex-col group">
       
       {/* Background glow effects */}
       <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-indigo-200/70 rounded-full blur-3xl pointer-events-none group-hover:bg-indigo-200 transition-all duration-1000"></div>
@@ -184,13 +184,13 @@ export function Make10Game() {
       {/* HUD */}
       <div className="absolute top-0 left-0 w-full p-6 md:p-8 flex justify-between items-start md:items-center z-20 pointer-events-none">
         <div className="flex flex-col md:flex-row items-start md:items-center gap-4">
-          <div className="px-6 py-3 bg-white/82 rounded-2xl border border-indigo-200 backdrop-blur-xl flex items-center gap-3 shadow-[0_8px_30px_rgba(99,102,241,0.12)]">
+          <div className="px-6 py-3 bg-white/82 rounded-2xl border border-indigo-200  flex items-center gap-3 shadow-[0_8px_30px_rgba(99,102,241,0.12)]">
             <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-yellow-400 to-orange-500 flex items-center justify-center shadow-[0_0_15px_rgba(250,204,21,0.5)]">
               <span className="text-sm">⭐</span>
             </div>
             <span className="text-slate-950 font-black text-2xl font-mono tracking-wider">{score}</span>
           </div>
-          <div className="px-5 py-3 bg-white/82 rounded-2xl border border-indigo-200 backdrop-blur-xl flex items-center gap-3 shadow-[0_8px_30px_rgba(99,102,241,0.12)]">
+          <div className="px-5 py-3 bg-white/82 rounded-2xl border border-indigo-200  flex items-center gap-3 shadow-[0_8px_30px_rgba(99,102,241,0.12)]">
             <span className="text-lg">⏱️</span>
             <span className="text-slate-950 font-black text-2xl font-mono tracking-wider">{timeLeft}</span>
           </div>
@@ -208,7 +208,7 @@ export function Make10Game() {
             )}
           </AnimatePresence>
         </div>
-        <div className="bg-white/70 px-5 py-2 rounded-full border border-indigo-200 backdrop-blur-md hidden md:block shadow-sm">
+        <div className="bg-white/70 px-5 py-2 rounded-full border border-indigo-200  hidden md:block shadow-sm">
           <span className="text-indigo-700 font-bold uppercase tracking-widest text-xs">
             60 秒挑战：找到和为 {targetSum} 的两颗星星
           </span>
@@ -261,7 +261,7 @@ export function Make10Game() {
                 className={"absolute w-[72px] h-[72px] md:w-[88px] md:h-[88px] rounded-full flex items-center justify-center font-black text-4xl cursor-pointer shadow-xl transition-colors duration-300 " + 
                   (isSelected 
                     ? "bg-gradient-to-br from-yellow-300 to-orange-500 text-white shadow-[0_0_40px_rgba(250,204,21,0.6)] border-[3px] border-white ring-4 ring-yellow-400/30" 
-                    : "bg-white/90 text-indigo-700 shadow-[inset_0_-6px_0_rgba(99,102,241,0.12),_0_10px_20px_rgba(99,102,241,0.14)] hover:bg-indigo-50 border-2 border-indigo-200 hover:border-indigo-300 hover:-translate-y-1 backdrop-blur-sm"
+                    : "bg-white/90 text-indigo-700 shadow-[inset_0_-6px_0_rgba(99,102,241,0.12),_0_10px_20px_rgba(99,102,241,0.14)] hover:bg-indigo-50 border-2 border-indigo-200 hover:border-indigo-300 hover:-translate-y-1 "
                   )
                 }
               >
@@ -295,7 +295,7 @@ export function Make10Game() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="absolute inset-0 z-40 flex items-center justify-center bg-white/82 p-6 backdrop-blur-xl"
+            className="absolute inset-0 z-40 flex items-center justify-center bg-white/82 p-6 "
           >
             <motion.div
               initial={{ y: 18, scale: 0.96 }}

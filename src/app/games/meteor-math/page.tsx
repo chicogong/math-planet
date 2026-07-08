@@ -17,7 +17,7 @@ export default function MeteorMathPage() {
       <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-orange-300/35 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
       <div className="absolute bottom-0 left-0 w-[800px] h-[800px] bg-sky-300/40 rounded-full blur-[120px] translate-y-1/3 -translate-x-1/4 pointer-events-none"></div>
 
-      <header className="h-28 px-6 md:px-12 flex items-center justify-between z-10 border-b border-sky-200/70 bg-white/60 backdrop-blur-xl shadow-sm">
+      <header className="h-28 px-6 md:px-12 flex items-center justify-between z-10 border-b border-sky-200/70 bg-white/60  shadow-sm">
         <div>
           <div className="flex items-center gap-3">
             <h2 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight flex items-center">

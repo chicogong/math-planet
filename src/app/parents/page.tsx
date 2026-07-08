@@ -17,7 +17,7 @@ export default function ParentsPage() {
   return (
     <main className="min-h-full bg-[radial-gradient(ellipse_at_top,_rgba(125,211,252,0.36),_transparent_58%),linear-gradient(135deg,#f0f9ff_0%,#ffffff_48%,#fff7ed_100%)] px-5 py-8 text-slate-900 md:px-10 md:py-12">
       <section className="mx-auto max-w-5xl space-y-8">
-        <div className="rounded-[2rem] border border-sky-200 bg-white/82 p-6 shadow-[0_24px_80px_rgba(14,165,233,0.12)] backdrop-blur-xl md:p-9">
+        <div className="rounded-[2rem] border border-sky-200 bg-white/82 p-6 shadow-[0_24px_80px_rgba(14,165,233,0.12)]  md:p-9">
           <p className="text-xs font-black uppercase tracking-[0.24em] text-sky-700">Parent Guide</p>
           <h1 className="mt-3 text-4xl font-black tracking-tight text-slate-950 md:text-6xl">让孩子用游戏理解数学。</h1>
           <p className="mt-5 max-w-3xl text-lg font-medium leading-8 text-slate-600">

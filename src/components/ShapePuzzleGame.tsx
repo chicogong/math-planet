@@ -103,7 +103,7 @@ export function ShapePuzzleGame() {
   };
 
   return (
-    <div className="flex flex-col h-full bg-white/82 overflow-hidden text-slate-950 rounded-3xl border border-amber-200 shadow-[0_24px_80px_rgba(245,158,11,0.14)] backdrop-blur-xl relative">
+    <div className="flex flex-col h-full bg-white/82 overflow-hidden text-slate-950 rounded-3xl border border-amber-200 shadow-[0_24px_80px_rgba(245,158,11,0.14)]  relative">
       {/* Header */}
       <div className="flex items-center justify-between p-6 bg-white/70 border-b border-amber-200">
         <div>
@@ -215,7 +215,7 @@ export function ShapePuzzleGame() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="absolute inset-0 z-50 flex items-center justify-center bg-white/82 backdrop-blur-sm"
+            className="absolute inset-0 z-50 flex items-center justify-center bg-white/82 "
           >
             <motion.div 
               initial={{ scale: 0.5, y: 50 }}

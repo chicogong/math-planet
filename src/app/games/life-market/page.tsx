@@ -16,7 +16,7 @@ export default function LifeMarketPage() {
       <div className="pointer-events-none absolute right-0 top-0 h-[600px] w-[600px] translate-x-1/3 -translate-y-1/2 rounded-full bg-emerald-300/30 blur-[100px]" />
       <div className="pointer-events-none absolute bottom-0 left-0 h-[760px] w-[760px] -translate-x-1/4 translate-y-1/3 rounded-full bg-yellow-300/28 blur-[120px]" />
 
-      <header className="z-10 flex h-28 items-center justify-between border-b border-emerald-200/70 bg-white/62 px-6 shadow-sm backdrop-blur-xl md:px-12">
+      <header className="z-10 flex h-28 items-center justify-between border-b border-emerald-200/70 bg-white/62 px-6 shadow-sm  md:px-12">
         <div>
           <div className="flex items-center gap-3">
             <h2 className="flex items-center text-3xl font-black tracking-tight text-slate-900 md:text-4xl">

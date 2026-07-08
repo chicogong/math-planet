@@ -55,6 +55,8 @@ export const viewport: Viewport = {
   colorScheme: "light",
 };
 
+import { AimakeOrbit } from "@/components/AimakeOrbit";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -74,6 +76,7 @@ export default function RootLayout({
         </div>
         <ServiceWorkerRegistration />
         <Analytics />
+        <AimakeOrbit />
       </body>
     </html>
   );

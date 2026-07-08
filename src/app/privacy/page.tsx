@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <main className="min-h-full bg-[linear-gradient(135deg,#f0f9ff_0%,#ffffff_52%,#fff7ed_100%)] px-5 py-8 text-slate-900 md:px-10 md:py-12">
-      <section className="mx-auto max-w-4xl rounded-[2rem] border border-sky-200 bg-white/84 p-6 shadow-[0_24px_80px_rgba(14,165,233,0.12)] backdrop-blur-xl md:p-9">
+      <section className="mx-auto max-w-4xl rounded-[2rem] border border-sky-200 bg-white/84 p-6 shadow-[0_24px_80px_rgba(14,165,233,0.12)]  md:p-9">
         <p className="text-xs font-black uppercase tracking-[0.24em] text-sky-700">Privacy</p>
         <h1 className="mt-3 text-4xl font-black tracking-tight text-slate-950 md:text-5xl">隐私说明</h1>
         <p className="mt-5 text-lg font-medium leading-8 text-slate-600">

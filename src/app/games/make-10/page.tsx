@@ -17,7 +17,7 @@ export default function Make10Page() {
       <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-yellow-300/35 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
       <div className="absolute bottom-0 left-0 w-[800px] h-[800px] bg-indigo-300/28 rounded-full blur-[120px] translate-y-1/3 -translate-x-1/4 pointer-events-none"></div>
 
-      <header className="h-28 px-6 md:px-12 flex items-center justify-between z-10 border-b border-indigo-200/70 bg-white/62 backdrop-blur-xl shadow-sm">
+      <header className="h-28 px-6 md:px-12 flex items-center justify-between z-10 border-b border-indigo-200/70 bg-white/62  shadow-sm">
         <div>
           <div className="flex items-center gap-3">
             <h2 className="text-3xl md:text-4xl font-black text-slate-950 tracking-tight flex items-center">
@@ -51,7 +51,7 @@ export default function Make10Page() {
 
 function InfoPill({ value, label }: { value: string; label: string }) {
   return (
-    <div className="rounded-2xl border border-indigo-200 bg-white/75 px-4 py-3 backdrop-blur-md shadow-sm">
+    <div className="rounded-2xl border border-indigo-200 bg-white/75 px-4 py-3  shadow-sm">
       <div className="text-sm font-black text-slate-950">{value}</div>
       <div className="mt-0.5 text-[10px] font-black uppercase tracking-widest text-indigo-600">{label}</div>
     </div>
@@ -60,7 +60,7 @@ function InfoPill({ value, label }: { value: string; label: string }) {
 
 function ParentNote({ title, text }: { title: string; text: string }) {
   return (
-    <div className="rounded-3xl border border-indigo-200 bg-white/76 p-5 backdrop-blur-xl shadow-[0_12px_32px_rgba(99,102,241,0.09)]">
+    <div className="rounded-3xl border border-indigo-200 bg-white/76 p-5  shadow-[0_12px_32px_rgba(99,102,241,0.09)]">
       <h3 className="text-sm font-black text-slate-950">{title}</h3>
       <p className="mt-2 text-sm font-medium leading-6 text-slate-600">{text}</p>
     </div>

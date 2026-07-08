@@ -4,21 +4,25 @@ import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+import { BackpackWidget } from "@/components/BackpackWidget";
+
 export function Sidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="w-20 md:w-64 border-r border-sky-200 bg-white/85 backdrop-blur-2xl flex flex-col items-center md:items-start z-20 shadow-[4px_0_30px_rgba(14,165,233,0.12)]" aria-label="数学星球导航">
+    <aside className="w-20 md:w-64 border-r border-sky-200 bg-white/85  flex flex-col items-center md:items-start z-20 shadow-[4px_0_30px_rgba(14,165,233,0.12)]" aria-label="数学星球导航">
       <div className="h-24 w-full flex items-center justify-center md:justify-start md:px-8 border-b border-sky-200/80 relative overflow-hidden group">
         <div className="absolute inset-0 bg-gradient-to-r from-sky-200/70 to-transparent opacity-50 group-hover:opacity-100 transition-opacity"></div>
-        <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-yellow-400 to-orange-500 flex items-center justify-center shadow-[0_0_25px_rgba(250,204,21,0.4)] relative z-10 border border-yellow-300/50" aria-hidden="true">
-          <span className="text-white font-black text-2xl leading-none font-mono drop-shadow-md tracking-tighter">M</span>
-        </div>
-        <Link href="/" className="hidden md:flex flex-col ml-4 z-10">
-          <h1 className="text-2xl font-black text-slate-900 tracking-tight leading-none">
-            Math Planet
-          </h1>
-          <span className="text-[10px] text-sky-600 font-bold uppercase tracking-widest mt-1">Aimake Universe</span>
+        <Link href="/" className="flex items-center hover:opacity-80 transition-opacity z-10 mt-1 md:mt-0">
+          <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-yellow-400 to-orange-500 flex items-center justify-center shadow-[0_0_25px_rgba(250,204,21,0.4)] border border-yellow-300/50" aria-hidden="true">
+            <span className="text-white font-black text-2xl leading-none font-mono drop-shadow-md tracking-tighter">M</span>
+          </div>
+          <div className="hidden md:flex flex-col ml-4">
+            <h1 className="text-2xl font-black text-slate-900 tracking-tight leading-none">
+              Math Planet
+            </h1>
+            <span className="text-[10px] text-sky-600 font-bold uppercase tracking-widest mt-1">Aimake Universe</span>
+          </div>
         </Link>
       </div>
       
@@ -29,6 +33,10 @@ export function Sidebar() {
         <NavButton href="/games/logic-pattern" currentPath={pathname} icon="🟣" label="逻辑星域" desc="Logic & Patterns" />
         <NavButton href="/games/life-market" currentPath={pathname} icon="🟢" label="生活星域" desc="Real-world Math" />
       </nav>
+
+      <div className="px-4 pb-4 w-full hidden md:block z-50">
+         <BackpackWidget />
+      </div>
 
       <div className="p-6 hidden md:block w-full border-t border-sky-200 space-y-3" aria-label="核心素养目标">
         <div className="bg-gradient-to-b from-sky-100 to-white rounded-3xl p-5 border border-sky-200 shadow-inner">
