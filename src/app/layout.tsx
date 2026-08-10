@@ -36,8 +36,8 @@ export const metadata: Metadata = {
     telephone: false,
   },
   icons: {
-    icon: "/icon?size=512",
-    apple: "/apple-icon?size=180",
+    icon: "/icon.png",
+    apple: "/apple-icon.png",
   },
   manifest: "/manifest.webmanifest",
   openGraph: {

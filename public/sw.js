@@ -1,4 +1,4 @@
-const CACHE_NAME = "math-planet-v1";
+const CACHE_NAME = "math-planet-v2";
 const CORE_ASSETS = [
   "/",
   "/games/make-10",
@@ -9,9 +9,10 @@ const CORE_ASSETS = [
   "/parents",
   "/privacy",
   "/manifest.webmanifest",
-  "/icon?size=192",
-  "/icon?size=512",
-  "/apple-icon?size=180",
+  "/icon.png",
+  "/apple-icon.png",
+  "/brand/aimake-icon-192.png",
+  "/brand/aimake-icon-512.png",
 ];
 
 self.addEventListener("install", (event) => {
