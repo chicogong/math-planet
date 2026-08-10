@@ -12,8 +12,8 @@ export const metadata: Metadata = {
 
 export default function ShapePuzzlePage() {
   return (
-    <div className="h-full w-full bg-[radial-gradient(ellipse_at_top,_rgba(253,224,71,0.35),_transparent_58%),linear-gradient(135deg,#f0f9ff_0%,#ffffff_48%,#fffbeb_100%)] p-4 md:p-8">
+    <main className="h-full w-full bg-[radial-gradient(ellipse_at_top,_rgba(253,224,71,0.35),_transparent_58%),linear-gradient(135deg,#f0f9ff_0%,#ffffff_48%,#fffbeb_100%)] p-4 md:p-8">
       <ShapePuzzleGame />
-    </div>
+    </main>
   );
 }

@@ -12,8 +12,8 @@ export const metadata: Metadata = {
 
 export default function LogicPatternPage() {
   return (
-    <div className="h-full w-full bg-[radial-gradient(ellipse_at_top,_rgba(217,70,239,0.22),_transparent_58%),linear-gradient(135deg,#fdf4ff_0%,#ffffff_50%,#eff6ff_100%)] p-4 md:p-8">
+    <main className="h-full w-full bg-[radial-gradient(ellipse_at_top,_rgba(217,70,239,0.22),_transparent_58%),linear-gradient(135deg,#fdf4ff_0%,#ffffff_50%,#eff6ff_100%)] p-4 md:p-8">
       <LogicPatternGame />
-    </div>
+    </main>
   );
 }
