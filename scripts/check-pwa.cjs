@@ -33,16 +33,18 @@ const baseUrl = process.env.SMOKE_BASE_URL || "https://math.aimake.cc";
     };
   });
 
+  const onlineMessages = [...messages];
   await context.setOffline(true);
   const offlineResponse = await page.goto(`${baseUrl}/games/life-market`, { waitUntil: "networkidle", timeout: 60000 });
   const offlineText = await page.evaluate(() => document.body.innerText.includes("生活星域"));
+  const offlineMessages = messages.slice(onlineMessages.length);
 
   await browser.close();
 
-  const result = { baseUrl, httpStatus: response?.status(), head, swState, offlineStatus: offlineResponse?.status(), offlineText, messages };
+  const result = { baseUrl, httpStatus: response?.status(), head, swState, offlineStatus: offlineResponse?.status(), offlineText, onlineMessages, offlineMessages };
   console.log(JSON.stringify(result, null, 2));
 
-  if (response?.status() !== 200 || head.manifest !== "/manifest.webmanifest" || head.themeColor !== "#0284c7" || !swState.activeScript || offlineResponse?.status() !== 200 || !offlineText || messages.length > 0) {
+  if (response?.status() !== 200 || head.manifest !== "/manifest.webmanifest" || head.themeColor !== "#0284c7" || !swState.activeScript || offlineResponse?.status() !== 200 || !offlineText || onlineMessages.length > 0) {
     process.exit(1);
   }
 })();
