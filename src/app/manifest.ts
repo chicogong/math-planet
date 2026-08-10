@@ -15,28 +15,16 @@ export default function manifest(): MetadataRoute.Manifest {
     lang: "zh-CN",
     icons: [
       {
-        src: "/icon?size=192",
+        src: "/brand/aimake-icon-192.png",
         sizes: "192x192",
         type: "image/png",
         purpose: "any",
       },
       {
-        src: "/icon?size=192",
-        sizes: "192x192",
-        type: "image/png",
-        purpose: "maskable",
-      },
-      {
-        src: "/icon?size=512",
+        src: "/brand/aimake-icon-512.png",
         sizes: "512x512",
         type: "image/png",
         purpose: "any",
-      },
-      {
-        src: "/icon?size=512",
-        sizes: "512x512",
-        type: "image/png",
-        purpose: "maskable",
       },
     ],
     shortcuts: [
@@ -45,21 +33,21 @@ export default function manifest(): MetadataRoute.Manifest {
         short_name: "凑十",
         description: "快速找到和为 10 的数字组合。",
         url: "/games/make-10",
-        icons: [{ src: "/icon?size=192", sizes: "192x192", type: "image/png" }],
+        icons: [{ src: "/brand/aimake-icon-192.png", sizes: "192x192", type: "image/png" }],
       },
       {
         name: "生活超市",
         short_name: "超市",
         description: "在购物、预算和找零中练习真实数学。",
         url: "/games/life-market",
-        icons: [{ src: "/icon?size=192", sizes: "192x192", type: "image/png" }],
+        icons: [{ src: "/brand/aimake-icon-192.png", sizes: "192x192", type: "image/png" }],
       },
       {
         name: "家长说明",
         short_name: "家长",
         description: "了解 Math Planet 的学习建议和隐私说明。",
         url: "/parents",
-        icons: [{ src: "/icon?size=192", sizes: "192x192", type: "image/png" }],
+        icons: [{ src: "/brand/aimake-icon-192.png", sizes: "192x192", type: "image/png" }],
       },
     ],
   };

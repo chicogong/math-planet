@@ -104,7 +104,14 @@ export default function Home() {
       
       {/* Premium Hero Section */}
       <section className="relative overflow-hidden bg-white border-b border-slate-200">
-        <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 brightness-100 contrast-150 mix-blend-overlay pointer-events-none"></div>
+        <div
+          className="pointer-events-none absolute inset-0 opacity-30 mix-blend-overlay"
+          style={{
+            backgroundImage: "radial-gradient(circle, rgba(255,255,255,0.7) 0 1px, transparent 1.5px)",
+            backgroundSize: "18px 18px",
+          }}
+          aria-hidden="true"
+        />
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-indigo-500/10 blur-[100px] rounded-full pointer-events-none"></div>
         
         <div className="mx-auto max-w-7xl px-6 py-20 lg:py-32 relative z-10 flex flex-col items-center text-center">

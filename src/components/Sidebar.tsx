@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -13,15 +14,13 @@ export function Sidebar() {
     <aside className="w-20 md:w-64 border-r border-sky-200 bg-white/85  flex flex-col items-center md:items-start z-20 shadow-[4px_0_30px_rgba(14,165,233,0.12)]" aria-label="数学星球导航">
       <div className="h-24 w-full flex items-center justify-center md:justify-start md:px-8 border-b border-sky-200/80 relative overflow-hidden group">
         <div className="absolute inset-0 bg-gradient-to-r from-sky-200/70 to-transparent opacity-50 group-hover:opacity-100 transition-opacity"></div>
-        <Link href="/" className="flex items-center hover:opacity-80 transition-opacity z-10 mt-1 md:mt-0">
-          <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-yellow-400 to-orange-500 flex items-center justify-center shadow-[0_0_25px_rgba(250,204,21,0.4)] border border-yellow-300/50" aria-hidden="true">
-            <span className="text-white font-black text-2xl leading-none font-mono drop-shadow-md tracking-tighter">M</span>
-          </div>
+        <Link href="/" aria-label="Math Planet 首页" className="z-10 mt-1 flex items-center rounded-xl transition-opacity hover:opacity-80 focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-sky-500 md:mt-0">
+          <Image src="/brand/aimake-symbol.png" alt="" width={44} height={44} className="h-11 w-11 shrink-0 object-contain" priority />
           <div className="hidden md:flex flex-col ml-4">
-            <h1 className="text-2xl font-black text-slate-900 tracking-tight leading-none">
+            <h1 className="text-xl font-black text-slate-900 tracking-tight leading-none">
               Math Planet
             </h1>
-            <span className="text-[10px] text-sky-600 font-bold uppercase tracking-widest mt-1">Aimake Universe</span>
+            <span className="text-[10px] text-sky-600 font-bold uppercase tracking-widest mt-1">数学思维游戏 · Aimake</span>
           </div>
         </Link>
       </div>
